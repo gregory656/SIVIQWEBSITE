@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { SplashScreen } from '../SplashScreen'
@@ -21,12 +23,31 @@ function WhatsAppFloater() {
   )
 }
 
+const pageVariants = {
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -12, transition: { duration: 0.3 } },
+}
+
 export function PageShell({ children }: { children: ReactNode }) {
+  const location = useLocation()
+
   return (
-    <div className="min-h-screen bg-[#F5F9FC]">
+    <div className="min-h-screen bg-[#F7F5F0] text-[#0B1220]">
       <SplashScreen />
       <Header />
-      <main>{children}</main>
+      <AnimatePresence mode="popLayout">
+        <motion.main
+          key={location.pathname}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          variants={pageVariants}
+          className="relative"
+        >
+          {children}
+        </motion.main>
+      </AnimatePresence>
       <Footer />
       <WhatsAppFloater />
     </div>

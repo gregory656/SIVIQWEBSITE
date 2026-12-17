@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { Mail, MapPin, Phone } from 'lucide-react'
-import { Card } from '../components/ui/Card'
 import { Section } from '../components/ui/Section'
 import { Seo } from '../components/ui/Seo'
 import { site } from '../data/site'
@@ -58,6 +57,10 @@ const contactItems = [
 
 export function ContactPage() {
   const [heroIndex, setHeroIndex] = useState(0)
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [subject, setSubject] = useState('')
+  const [message, setMessage] = useState('')
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -75,9 +78,7 @@ export function ContactPage() {
         description="Got a question, spotted a bug, want to sell on SIVIQ, or talk to the founder? Reach out. We read our emails and reply."
       />
 
-      {/* Hero banner - Crisp background slider without green tint */}
       <section className="relative overflow-hidden bg-[#121212] py-24 text-white min-h-[380px] flex items-center">
-        {/* Background Leadership Photos Slider - Real Crisp Photos */}
         {team.map((member, index) => (
           <img
             key={member.name}
@@ -87,10 +88,7 @@ export function ContactPage() {
               }`}
           />
         ))}
-
-        {/* Crisp dark overlay to keep text legible without green tint/blur */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/75" />
-
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 w-full">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div className="max-w-2xl">
@@ -104,8 +102,6 @@ export function ContactPage() {
                 Whether you hit a snag, want to list your services, or want to know what is happening on SIVIQ, drop us a line. We are genuinely happy to hear from you.
               </p>
             </div>
-
-            {/* Slide indicator badge showing current leader */}
             <div className="rounded-2xl border border-white/30 bg-black/80 p-4.5 backdrop-blur-md max-w-xs shadow-xl">
               <div className="flex items-center gap-3.5">
                 <img
@@ -136,94 +132,77 @@ export function ContactPage() {
         </div>
       </section>
 
-      <Section className="bg-white" eyebrow="Contact" title="Here is how to reach us">
-        <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr]">
-
-          {/* Contact form */}
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-8 shadow-sm">
-            <h2 className="text-2xl font-black text-[#121212]">Send us a message</h2>
-            <p className="mt-2 text-sm leading-6 text-[#4B5563]">
+      <Section eyebrow="Contact" title="Here is how to reach us" variant="light">
+        <div className="grid gap-12 lg:grid-cols-[1fr_0.9fr] items-start">
+          <div>
+            <h2 className="display-sm mb-4">Send us a message</h2>
+            <p className="body-sm mb-8">
               Fill this in and we will get back to you within a day or two. Real people, no auto-replies.
             </p>
-            <form className="mt-6 grid gap-5">
-              {['Name', 'Email', 'Subject'].map((label) => (
-                <div key={label}>
-                  <label className="text-sm font-bold text-[#121212]" htmlFor={label.toLowerCase()}>
-                    {label}
-                  </label>
-                  <input
-                    className="mt-2 min-h-12 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 text-[#121212] font-medium transition focus:border-[#0D9488] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30"
-                    id={label.toLowerCase()}
-                    name={label.toLowerCase()}
-                    required
-                    type={label === 'Email' ? 'email' : 'text'}
-                  />
-                </div>
-              ))}
+            <form className="grid gap-5">
               <div>
-                <label className="text-sm font-bold text-[#121212]" htmlFor="message">
-                  Your Message
-                </label>
-                <textarea
-                  className="mt-2 min-h-36 w-full rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 text-[#121212] font-medium transition focus:border-[#0D9488] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30"
-                  id="message"
-                  name="message"
-                  placeholder="Tell us what is on your mind..."
-                  required
-                />
+                <label className="field-label" htmlFor="name">Name</label>
+                <input className="field" id="name" name="name" required type="text" value={name} onChange={(e) => setName(e.target.value)} />
               </div>
-              <button
-                type="submit"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#121212] px-6 py-3 text-sm font-black text-white shadow-sm transition hover:bg-[#22D3EE] hover:text-[#121212]"
-              >
+              <div>
+                <label className="field-label" htmlFor="email">Email</label>
+                <input className="field" id="email" name="email" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="subject">Subject</label>
+                <input className="field" id="subject" name="subject" required type="text" value={subject} onChange={(e) => setSubject(e.target.value)} />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="message">Your Message</label>
+                <textarea className="field" id="message" name="message" placeholder="Tell us what is on your mind..." required value={message} onChange={(e) => setMessage(e.target.value)} />
+              </div>
+              <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#0B1220] px-6 py-3 text-sm font-black text-white transition hover:bg-[#0D9488]">
                 Send Message
               </button>
             </form>
           </div>
 
-          <div className="grid gap-6 content-start">
-            {/* Direct contacts */}
-            <Card className="rounded-2xl border border-[#E5E7EB] p-7">
-              <h2 className="text-xl font-black text-[#121212]">Direct contacts</h2>
-              <p className="mt-1 text-sm text-[#4B5563]">Emails go directly to humans on our team.</p>
-              <div className="mt-5 grid gap-3">
-                {contactItems.map(({ icon: Icon, label, value, href }) => (
-                  <a
-                    className="group flex items-center gap-4 rounded-xl border border-[#E5E7EB] p-3 transition hover:border-[#0D9488] hover:bg-[#ECFEFF]"
-                    href={href}
-                    key={label}
-                    rel="noreferrer"
-                    target={label === 'WhatsApp' ? '_blank' : undefined}
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0D9488] text-white transition group-hover:scale-105">
-                      <Icon aria-hidden size={18} />
-                    </div>
-                    <div>
-                      <p className="text-xs font-black uppercase tracking-wider text-[#0D9488]">{label}</p>
-                      <p className="text-sm font-bold text-[#121212]">{value}</p>
-                    </div>
-                  </a>
-                ))}
-                <div className="flex items-center gap-4 rounded-xl border border-[#E5E7EB] p-3 bg-[#F8FAFC]">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6B7280] text-white">
-                    <MapPin aria-hidden size={18} />
+          <div className="space-y-10">
+            <div>
+              <h2 className="text-xl font-black text-[#121212] mb-6">Direct contacts</h2>
+              <p className="body-sm mb-6">Emails go directly to humans on our team.</p>
+              <hr className="divider mb-6" aria-hidden="true" />
+              {contactItems.map(({ icon: Icon, label, value, href }) => (
+                <a
+                  className="flex items-center gap-4 py-5 border-b border-[#E7E7E0] last:border-b-0 transition hover:bg-[#F2F1EC]"
+                  href={href}
+                  key={label}
+                  rel="noreferrer"
+                  target={label === 'WhatsApp' ? '_blank' : undefined}
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0D9488] text-white">
+                    <Icon aria-hidden size={18} />
                   </div>
                   <div>
-                    <p className="text-xs font-black uppercase tracking-wider text-[#4B5563]">Office</p>
-                    <p className="text-sm font-medium text-[#374151]">Address to be confirmed</p>
+                    <p className="text-xs font-black uppercase tracking-wider text-[#0D9488]">{label}</p>
+                    <p className="text-sm font-bold text-[#0B1220]">{value}</p>
                   </div>
+                </a>
+              ))}
+              <div className="pt-6 border-t border-[#E7E7E0] flex items-center gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6B7280] text-white">
+                  <MapPin aria-hidden size={18} />
+                </div>
+                <div>
+                  <p className="text-xs font-black uppercase tracking-wider text-[#4B5563]">Office</p>
+                  <p className="text-sm font-medium text-[#374151]">Address to be confirmed</p>
                 </div>
               </div>
-            </Card>
+            </div>
 
-            {/* Social links */}
-            <Card className="rounded-2xl border border-[#E5E7EB] p-7">
-              <h2 className="text-xl font-black text-[#121212]">Find us on social</h2>
-              <p className="mt-1 text-sm text-[#4B5563]">We share updates, marketplace news, and reply on social too.</p>
-              <div className="mt-5 grid grid-cols-2 gap-3">
+            <div>
+              <h2 className="text-xl font-black text-[#121212] mb-6">Find us on social</h2>
+              <p className="body-sm mb-6">We share updates, marketplace news, and reply on social too.</p>
+              <hr className="divider mb-6" aria-hidden="true" />
+              <div className="grid gap-3">
                 {socialLinks.map(({ label, href, icon, color }) => (
                   <a
-                    className="group flex items-center gap-3 rounded-xl border border-[#E5E7EB] bg-white p-3 text-sm font-bold text-[#121212] transition hover:border-[#121212] hover:bg-[#121212] hover:text-white"
+                    className="flex items-center gap-3 py-4 border-b border-[#E7E7E0] last:border-b-0 text-sm font-bold text-[#121212] transition hover:bg-[#F2F1EC] hover:text-[#0D9488]"
                     href={href}
                     key={label}
                     rel="noreferrer"
@@ -236,10 +215,9 @@ export function ContactPage() {
                   </a>
                 ))}
               </div>
-            </Card>
+            </div>
 
-            {/* WhatsApp channel CTA - Solid emerald green with black button that turns orange on hover */}
-            <div className="rounded-2xl bg-[#0D9488] p-6 text-white shadow-sm">
+            <div className="rounded-xl border border-[#E7E7E0] bg-[#F2F1EC] p-8">
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#25D366] text-white">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -247,17 +225,17 @@ export function ContactPage() {
                   </svg>
                 </div>
                 <div>
-                  <p className="font-black text-[#22D3EE]">Join our WhatsApp Channel</p>
-                  <p className="text-sm font-medium text-white/90">Stay updated on SIVIQ marketplace news</p>
+                  <p className="font-black text-[#0D9488]">Join our WhatsApp Channel</p>
+                  <p className="text-sm font-medium text-[#374151]">Stay updated on SIVIQ marketplace news</p>
                 </div>
               </div>
               <a
-                className="mt-4 block rounded-xl bg-[#121212] px-5 py-3.5 text-center text-sm font-black text-white transition hover:bg-[#22D3EE] hover:text-[#121212] shadow-sm"
+                className="mt-4 block rounded-xl bg-[#0B1220] px-5 py-3.5 text-center text-sm font-bold text-white transition hover:bg-[#0D9488]"
                 href={site.whatsappChannel}
                 rel="noreferrer"
                 target="_blank"
               >
-                Follow Our Channel →
+                Follow Our Channel &rarr;
               </a>
             </div>
           </div>
